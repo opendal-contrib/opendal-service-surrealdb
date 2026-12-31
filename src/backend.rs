@@ -108,7 +108,8 @@ impl SurrealdbBuilder {
 
     /// Set the key field name of the surrealdb service for read/write.
     ///
-    /// Default to `key` if not specified.
+    /// Default to `key` if not specified. When the field is not `id`, define a
+    /// unique index on it so writes overwrite existing records.
     pub fn key_field(mut self, key_field: &str) -> Self {
         if !key_field.is_empty() {
             self.config.key_field = Some(key_field.to_string());

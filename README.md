@@ -65,7 +65,34 @@ options, and other configuration fields can be supplied as query options or as
 extra options to `Operator::from_uri`.
 
 This service connects through the SurrealDB SDK and does not use OpenDAL's
-`OperationContext` HTTP transport.
+`OperationContext` HTTP transport. When using a custom `key_field`, define a
+unique index on that field so writes overwrite existing rows instead of
+inserting duplicates.
+
+## Testing
+
+Run the default unit and doc tests with:
+
+```shell
+cargo test
+```
+
+The ignored live integration test runs against a real SurrealDB server. On
+Linux x86_64, the fixture script downloads a checksum-verified SurrealDB 4.0.2
+binary into a temporary directory, starts an isolated loopback server on a
+random port with disposable SurrealKV data, provisions a database-scoped user,
+tables, and the unique `key` index, runs the live test over both HTTP and
+WebSocket connection strings, then removes all temporary files on exit:
+
+```shell
+./scripts/test-surrealdb.sh
+```
+
+The script also runs the ignored stored-format regression test. To run the
+ignored tests against another server, set `OPENDAL_SURREALDB_CONNECTION_STRING`,
+`OPENDAL_SURREALDB_USERNAME`, `OPENDAL_SURREALDB_PASSWORD`,
+`OPENDAL_SURREALDB_NAMESPACE`, and `OPENDAL_SURREALDB_DATABASE` and initialize
+the tables and unique index described above.
 
 ## Documentation
 

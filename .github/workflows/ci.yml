@@ -59,6 +59,10 @@ jobs:
       - name: Unit and doc tests
         run: cargo test
 
+      - name: SurrealDB fixture behavior test
+        if: matrix.toolchain == 'stable'
+        run: bash scripts/test-surrealdb.sh
+
       - name: Check rustdoc
         if: matrix.toolchain == 'stable'
         env:

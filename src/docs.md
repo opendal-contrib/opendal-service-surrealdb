@@ -21,6 +21,9 @@ Use [`crate::SurrealdbConfig`] for serializable configuration and this builder's
 methods for direct construction. The field and method documentation defines
 accepted values, defaults, and environment interaction.
 
+When using a custom `key_field`, define a unique index on that field so writes
+overwrite existing rows. The default `id` record key is already unique.
+
 ## Example
 
 ### Via Builder
