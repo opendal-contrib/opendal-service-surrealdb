@@ -58,12 +58,16 @@ fn from_uri() -> Result<Operator> {
 }
 ```
 
-The URI above sets `connection_string` to `ws://127.0.0.1:8000`, `namespace`
-to `project`, `database` to `app`, and `table` to `cache`. Credentials can be
-supplied in the URI userinfo or through the `username` and `password`
-options, and other configuration fields can be supplied as query options or as
-extra options to `Operator::from_uri`. It leaves `key_field` at its default
-`key`, so the target table needs the unique index described next.
+The URI authority becomes the `ws://` `connection_string`, and the path maps to
+`namespace`, `database`, `table`, and an optional `root` in order. The URI
+above therefore sets `connection_string` to `ws://127.0.0.1:8000`, `namespace`
+to `project`, `database` to `app`, and `table` to `cache`, leaving `root` at
+`/`; adding a fourth segment such as `/static` sets `root` to `/static/`.
+Credentials can be supplied in the URI userinfo or through the `username` and
+`password` options, and other configuration fields can be supplied as
+query options or as extra options to `Operator::from_uri`. It leaves
+`key_field` at its default `key`, so the target table needs the unique index
+described next.
 
 This service connects through the SurrealDB SDK and does not use OpenDAL's
 `OperationContext` HTTP transport. `key_field` defaults to `key`. Writes use
