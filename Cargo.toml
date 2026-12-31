@@ -38,4 +38,5 @@ serde = { version = "1", default-features = false, features = ["derive"] }
 surrealdb = { version = "4.0", features = ["protocol-http"] }
 
 [dev-dependencies]
+opendal-testkit = "0.60.0"
 tokio = { version = "1.52", default-features = false, features = ["macros", "rt-multi-thread"] }

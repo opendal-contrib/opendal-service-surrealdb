@@ -62,10 +62,42 @@ The URI above sets `connection_string` to `ws://127.0.0.1:8000`, `namespace`
 to `project`, `database` to `app`, and `table` to `cache`. Credentials can be
 supplied in the URI userinfo or through the `username` and `password`
 options, and other configuration fields can be supplied as query options or as
-extra options to `Operator::from_uri`.
+extra options to `Operator::from_uri`. It leaves `key_field` at its default
+`key`, so the target table needs the unique index described next.
 
 This service connects through the SurrealDB SDK and does not use OpenDAL's
-`OperationContext` HTTP transport.
+`OperationContext` HTTP transport. `key_field` defaults to `key`. Writes use
+`INSERT ... ON DUPLICATE KEY UPDATE`, so define a unique index on `key_field`
+for both the default `key` and any custom field to overwrite existing records
+instead of inserting duplicates. An explicit `key_field("id")` uses the record
+key, which needs no extra unique index.
+
+## Testing
+
+Run the default unit and doc tests with:
+
+```shell
+cargo test
+```
+
+The ignored live integration test runs against a real SurrealDB server. On
+Linux x86_64, the fixture script downloads a checksum-verified SurrealDB 4.0.2
+binary into a temporary directory, starts an isolated loopback server on a
+random port with disposable SurrealKV data, provisions a database-scoped user,
+the four fixed tables used by the ignored tests, and the unique `key` index on
+`opendal_behavior_key`, runs the live test over both HTTP and WebSocket
+connection strings, then removes all temporary files on exit:
+
+```shell
+./scripts/test-surrealdb.sh
+```
+
+The script also runs the ignored stored-format regression test, which deletes
+and rewrites the fixed `empty` and `nonempty` keys in
+`opendal_stored_format_key` and `opendal_stored_format_id`. The live test uses
+`opendal_behavior_key` with its unique `key` index and `opendal_behavior_id`.
+Run these tests only through this disposable runner, not against a shared or
+existing database.
 
 ## Documentation
 

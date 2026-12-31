@@ -40,6 +40,10 @@ pub struct SurrealdbConfig {
     /// The table for surrealdb.
     pub table: Option<String>,
     /// The key field for surrealdb.
+    ///
+    /// Defaults to `key`. Define a unique index on the configured field for
+    /// `ON DUPLICATE KEY UPDATE` overwrites; an explicit `id` record key needs
+    /// no extra unique index.
     pub key_field: Option<String>,
     /// The value field for surrealdb.
     pub value_field: Option<String>,
