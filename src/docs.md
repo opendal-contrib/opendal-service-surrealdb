@@ -21,8 +21,11 @@ Use [`crate::SurrealdbConfig`] for serializable configuration and this builder's
 methods for direct construction. The field and method documentation defines
 accepted values, defaults, and environment interaction.
 
-When using a custom `key_field`, define a unique index on that field so writes
-overwrite existing rows. The default `id` record key is already unique.
+`key_field` defaults to `key`. Writes use `INSERT ... ON DUPLICATE KEY UPDATE`,
+so define a unique index on `key_field` for both the default `key` and any
+custom field to overwrite existing records instead of inserting duplicates.
+An explicit `key_field("id")` uses the record key, which needs no extra unique
+index.
 
 ## Example
 
