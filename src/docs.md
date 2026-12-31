@@ -68,3 +68,6 @@ fn from_uri() -> Result<Operator> {
     Operator::from_uri("surrealdb://127.0.0.1:8000/project/app/cache")
 }
 ```
+
+The URI authority becomes the `ws://` `connection_string`; path segments map
+to `namespace`, `database`, `table`, and an optional `root` in order.
