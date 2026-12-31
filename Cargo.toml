@@ -32,7 +32,7 @@ edition = "2024"
 all-features = true
 
 [dependencies]
-asyncband = { version = "0.8.0", features = ["once-cell"] }
+asyncband = { version = "0.9.0", features = ["once-cell"] }
 opendal-core = { version = "0.60.0", default-features = false }
 serde = { version = "1", default-features = false, features = ["derive"] }
 surrealdb = { version = "4.0", features = ["protocol-http"] }
