@@ -64,3 +64,37 @@ jobs:
         env:
           RUSTDOCFLAGS: "-D warnings"
         run: cargo doc --no-deps
+
+      - name: Verify package archive
+        if: matrix.toolchain == 'stable'
+        run: |
+          set -euo pipefail
+
+          dangling="$(find . \( -path ./.git -o -path ./target \) -prune -o -xtype l -print)"
+          if [ -n "$dangling" ]; then
+            echo "dangling symlinks found:" >&2
+            printf '%s\n' "$dangling" >&2
+            exit 1
+          fi
+
+          cargo package --locked
+
+          version="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')"
+          prefix="opendal-service-surrealdb-${version}"
+          archive="target/package/${prefix}.crate"
+          if [ ! -f "$archive" ]; then
+            echo "missing package archive: ${archive}" >&2
+            exit 1
+          fi
+
+          listing="$(tar -tvzf "$archive")"
+          if grep -Eq '^l' <<<"$listing"; then
+            echo "package archive contains a symlink" >&2
+            exit 1
+          fi
+          for file in LICENSE NOTICE; do
+            if ! grep -Eq "^-.* ${prefix}/${file}$" <<<"$listing"; then
+              echo "package archive is missing regular file ${file}" >&2
+              exit 1
+            fi
+          done

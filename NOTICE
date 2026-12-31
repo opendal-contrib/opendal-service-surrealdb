@@ -1,1 +1,17 @@
-../../../NOTICE
+opendal-service-surrealdb is an independent, community-maintained project
+derived from Apache OpenDAL (https://github.com/apache/opendal). It is
+developed and released outside the Apache Software Foundation (ASF) release
+process and is not an official Apache Software Foundation product.
+
+The Apache OpenDAL PMC does not maintain, audit, endorse, provide user support, or handle security/CVE reports for this project.
+
+Apache OpenDAL, OpenDAL, and Apache are trademarks of the Apache Software Foundation.
+
+The upstream Apache OpenDAL attribution and copyright notice are retained
+verbatim below:
+
+Apache OpenDAL
+Copyright 2023-2026 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
