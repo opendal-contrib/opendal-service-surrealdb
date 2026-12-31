@@ -1,13 +1,27 @@
-# Apache OpenDAL™ SurrealDB Service
+# opendal-service-surrealdb
 
 [![CI](https://github.com/opendal-contrib/opendal-service-surrealdb/actions/workflows/ci.yml/badge.svg)](https://github.com/opendal-contrib/opendal-service-surrealdb/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/opendal-service-surrealdb.svg)](https://crates.io/crates/opendal-service-surrealdb)
+[![docs.rs](https://docs.rs/opendal-service-surrealdb/badge.svg)](https://docs.rs/opendal-service-surrealdb)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/opendal-contrib/opendal-service-surrealdb/blob/main/LICENSE)
 
-> **Note:** This project is maintained by the Apache OpenDAL™ PMC as a community-supported out-of-tree component under `opendal-contrib`. It is developed and released independently outside the Apache Software Foundation (ASF) release process. Apache OpenDAL, OpenDAL, and Apache are trademarks of the Apache Software Foundation.
+`opendal-service-surrealdb` is an independently developed and released,
+community-maintained SurrealDB service backend for Apache OpenDAL™. It is
+derived from the Apache OpenDAL project and community-maintained outside the
+Apache Software Foundation (ASF).
 
-`opendal-service-surrealdb` provides a key-value storage backend backed by SurrealDB for
-applications built with Apache OpenDAL™.
+The Apache OpenDAL PMC does not maintain, audit, endorse, provide user support, or handle security/CVE reports for this project.
 
+Apache OpenDAL, OpenDAL, and Apache are trademarks of the Apache Software Foundation.
+
+The crate provides a key-value storage backend backed by SurrealDB for
+applications built with the `opendal-core` crate.
+
+## Compatibility
+
+| `opendal-service-surrealdb` | `opendal-core` | Minimum Rust |
+| :--- | :--- | :--- |
+| 0.60.0 | 0.60.0 | 1.95 |
 
 ## Use with `opendal-core`
 
@@ -20,30 +34,45 @@ cargo add opendal-core opendal-service-surrealdb
 Pass a configured service builder to `Operator::new`:
 
 ```rust
-use opendal_core::{Operator, OperatorRegistry, Result};
-use opendal_service_surrealdb::{register_surrealdb_service, Surrealdb};
+use opendal_core::{Operator, Result};
+use opendal_service_surrealdb::Surrealdb;
 
 fn build_operator(builder: Surrealdb) -> Result<Operator> {
     Operator::new(builder)
 }
+```
 
-fn register_for_uri() {
+### URI registration
+
+The crate provides registration for the `surrealdb` URI scheme. Call
+`register_surrealdb_service(OperatorRegistry::get())` before scheme-driven
+construction through `Operator::from_uri` or `Operator::via_iter`:
+
+```rust
+use opendal_core::{Operator, OperatorRegistry, Result};
+use opendal_service_surrealdb::register_surrealdb_service;
+
+fn from_uri() -> Result<Operator> {
     register_surrealdb_service(OperatorRegistry::get());
+    Operator::from_uri("surrealdb://127.0.0.1:8000/project/app/cache")
 }
 ```
 
-`register_for_uri` is only needed for scheme-driven construction through
-`Operator::from_uri` or `Operator::via_iter`.
+The URI above sets `connection_string` to `ws://127.0.0.1:8000`, `namespace`
+to `project`, `database` to `app`, and `table` to `cache`. Credentials can be
+supplied in the URI userinfo or through the `username` and `password`
+options, and other configuration fields can be supplied as query options or as
+extra options to `Operator::from_uri`.
 
-Services that send HTTP requests also require an HTTP transport in
-`OperationContext`. See the
-[`opendal-core` composition example](https://crates.io/crates/opendal-core).
+This service connects through the SurrealDB SDK and does not use OpenDAL's
+`OperationContext` HTTP transport.
 
 ## Documentation
 
-- [Service configuration and examples](https://opendal.apache.org/services/surrealdb)
+- [crates.io package](https://crates.io/crates/opendal-service-surrealdb)
 - [Rust API documentation](https://docs.rs/opendal-service-surrealdb)
-- [Apache OpenDAL documentation](https://opendal.apache.org/docs/)
+- [Repository](https://github.com/opendal-contrib/opendal-service-surrealdb)
+- [Upstream Apache OpenDAL project](https://github.com/apache/opendal)
 
 ## License
 

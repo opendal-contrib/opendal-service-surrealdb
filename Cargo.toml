@@ -13,17 +13,20 @@
 # limitations under the License.
 
 [package]
-description = "Community-supported Surrealdb service implementation for Apache OpenDAL"
+categories = ["asynchronous", "database", "filesystem"]
+description = "Community-maintained SurrealDB service implementation for Apache OpenDAL"
+documentation = "https://docs.rs/opendal-service-surrealdb"
+homepage = "https://github.com/opendal-contrib/opendal-service-surrealdb"
+keywords = ["opendal", "surrealdb", "storage", "database", "key-value"]
+license = "Apache-2.0"
 name = "opendal-service-surrealdb"
 readme = "README.md"
-
-edition = "2024"
-homepage = "https://github.com/opendal-contrib/opendal-service-surrealdb"
-license = "Apache-2.0"
 repository = "https://github.com/opendal-contrib/opendal-service-surrealdb"
 rust-version = "1.95"
 version = "0.60.0"
 exclude = ["/.github/"]
+
+edition = "2024"
 
 [package.metadata.docs.rs]
 all-features = true

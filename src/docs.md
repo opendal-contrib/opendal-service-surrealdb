@@ -21,8 +21,6 @@ Use [`crate::SurrealdbConfig`] for serializable configuration and this builder's
 methods for direct construction. The field and method documentation defines
 accepted values, defaults, and environment interaction.
 
--
-
 ## Example
 
 ### Via Builder
@@ -34,7 +32,7 @@ use opendal_service_surrealdb::Surrealdb;
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    let mut builder = Surrealdb::default()
+    let builder = Surrealdb::default()
         .root("/")
         .connection_string("ws://127.0.0.1:8000")
         .username("username")
@@ -47,5 +45,20 @@ async fn main() -> Result<()> {
 
     let op = Operator::new(builder)?;
     Ok(())
+}
+```
+
+### Via URI
+
+Register the `surrealdb` scheme with `OperatorRegistry` before using
+`Operator::from_uri` or `Operator::via_iter`:
+
+```rust
+use opendal_core::{Operator, OperatorRegistry, Result};
+use opendal_service_surrealdb::register_surrealdb_service;
+
+fn from_uri() -> Result<Operator> {
+    register_surrealdb_service(OperatorRegistry::get());
+    Operator::from_uri("surrealdb://127.0.0.1:8000/project/app/cache")
 }
 ```
