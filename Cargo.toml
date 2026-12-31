@@ -1,41 +1,38 @@
-# Licensed to the Apache Software Foundation (ASF) under one
-# or more contributor license agreements.  See the NOTICE file
-# distributed with this work for additional information
-# regarding copyright ownership.  The ASF licenses this file
-# to you under the Apache License, Version 2.0 (the
-# "License"); you may not use this file except in compliance
-# with the License.  You may obtain a copy of the License at
+# Copyright 2026 opendal-contrib authors
 #
-#   http://www.apache.org/licenses/LICENSE-2.0
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
 #
-# Unless required by applicable law or agreed to in writing,
-# software distributed under the License is distributed on an
-# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-# KIND, either express or implied.  See the License for the
-# specific language governing permissions and limitations
-# under the License.
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 [package]
-description = "Apache OpenDAL Surrealdb service implementation"
+description = "Community-supported Surrealdb service implementation for Apache OpenDAL"
 name = "opendal-service-surrealdb"
 readme = "README.md"
 
-authors = { workspace = true }
-edition = { workspace = true }
-homepage = { workspace = true }
-license = { workspace = true }
-repository = { workspace = true }
-rust-version = { workspace = true }
-version = { workspace = true }
+edition = "2024"
+homepage = "https://github.com/opendal-contrib/opendal-service-surrealdb"
+license = "Apache-2.0"
+repository = "https://github.com/opendal-contrib/opendal-service-surrealdb"
+rust-version = "1.95"
+version = "0.60.0"
+exclude = ["/.github/"]
 
 [package.metadata.docs.rs]
 all-features = true
 
 [dependencies]
-asyncband = { workspace = true, features = ["once-cell"] }
-opendal-core = { path = "../../core", version = "0.60.0", default-features = false }
-serde = { workspace = true, features = ["derive"] }
+asyncband = { version = "0.8.0", features = ["once-cell"] }
+opendal-core = { version = "0.60.0", default-features = false }
+serde = { version = "1", default-features = false, features = ["derive"] }
 surrealdb = { version = "4.0", features = ["protocol-http"] }
 
 [dev-dependencies]
-tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+tokio = { version = "1.52", default-features = false, features = ["macros", "rt-multi-thread"] }
